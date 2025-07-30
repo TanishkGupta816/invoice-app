@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create/Edit Invoice</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1 class="mb-20">Create/Edit Invoice</h1>
+    <form id="invoiceForm" autocomplete="off">
+      <div class="form-row">
+        <label>
+          Invoice ID
+          <input type="text" id="invoiceId" required />
+        </label>
+        <label>
+          Date
+          <input type="date" id="invoiceDate" required />
+        </label>
+      </div>
+
+      <div class="form-row">
+        <label class="full-width">
+          Status
+          <select id="invoiceStatus" class="status-btn" style="font-family: inherit;">
+            <option value="Paid" class="status-paid">Paid</option>
+            <option value="Not Paid" class="status-notpaid">Not Paid</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="form-row">
+        <label>
+          Business Name
+          <input type="text" id="businessName" required />
+        </label>
+        <label>
+          Business Email
+          <input type="email" id="businessEmail" required />
+        </label>
+      </div>
+
+      <div>
+        <label>
+          Business Address
+          <textarea id="businessAddress" required></textarea>
+        </label>
+      </div>
+
+      <div class="form-row">
+        <label>
+          Customer Name
+          <input type="text" id="customerName" required />
+        </label>
+        <label>
+          Customer Email
+          <input type="email" id="customerEmail" required />
+        </label>
+      </div>
+
+      <div>
+        <label>
+          Customer Address
+          <textarea id="customerAddress" required></textarea>
+        </label>
+      </div>
+
+      <div>
+        <h3>Items</h3>
+        <div id="itemsContainer"></div>
+        <button type="button" id="addItemBtn" class="button-grey mt-10">Add Item</button>
+      </div>
+
+      <div class="totals">
+        <div class="total-row">
+          <span>Subtotal:</span> <span id="subtotal">₹0.00</span>
+        </div>
+        <div class="total-row">
+          <span>Tax:</span> <span id="totalTax">₹0.00</span>
+        </div>
+        <div class="total-row total-final">
+          <span>Total:</span> <span id="grandTotal">₹0.00</span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" id="saveInvoiceBtn" class="button-green">Save Invoice</button>
+        <button type="button" id="generatePdfBtn" class="button-green">Generate PDF</button>
+        <button type="button" id="cancelBtn" class="button-grey">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="invoice-template.js"></script>
+  <script src="script.js"></script>
+
+  <script>
+    document.getElementById("cancelBtn").onclick = () => {
+      window.location.href = "index.html";
+    };
+
+    // Status select styling update
+    const statusSelect = document.getElementById('invoiceStatus');
+    function updateStatusStyle() {
+      statusSelect.classList.remove('status-paid', 'status-notpaid');
+      if (statusSelect.value === 'Paid') statusSelect.classList.add('status-paid');
+      else statusSelect.classList.add('status-notpaid');
+    }
+    statusSelect.onchange = updateStatusStyle;
+  </script>
+</body>
+</html>
+
