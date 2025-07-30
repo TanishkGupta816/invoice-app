@@ -6,7 +6,8 @@ class InvoiceManager {
   }
 
   setupPages() {
-    if (document.getElementById('invoiceTableBody')) {
+    // Only for first/list page
+    if (document.getElementById('invoicesBarList')) {
       this.renderInvoices();
       document.getElementById('createInvoiceBtn').onclick = () =>
         window.location.href = 'create-invoice.html';
@@ -16,44 +17,45 @@ class InvoiceManager {
         document.querySelectorAll('.select-dropdown').forEach((d) => d.classList.remove('show'))
       );
     }
-
     if (document.getElementById('invoiceForm')) {
       this.setupInvoiceForm();
     }
   }
 
-  // -- INVOICE LIST PAGE --
+  // 1st PAGE (Saved Invoices as Bars, Match Header)
   renderInvoices(search = '') {
-    const body = document.getElementById('invoiceTableBody');
+    const container = document.getElementById('invoicesBarList');
     const noInvoices = document.getElementById('noInvoices');
-    body.innerHTML = '';
+    container.innerHTML = '';
     let filtered = this.invoices;
     if (search && search.trim() !== '') {
       filtered = filtered.filter(
-        (inv) =>
+        inv =>
           inv.id.toLowerCase().includes(search.toLowerCase()) ||
           inv.customerName.toLowerCase().includes(search.toLowerCase())
       );
     }
     filtered.forEach((inv, idx) => {
-      const row = document.createElement('tr');
-      row.innerHTML = `
-        <td>
-          <span class="status-btn ${inv.status === 'Paid' ? 'status-paid' : 'status-notpaid'
-        }">${inv.status}</span>
-        </td>
-        <td>${inv.id}</td>
-        <td>${inv.customerName}</td>
-        <td>${parseFloat(inv.grandTotal || 0).toFixed(2)}</td>
-        <td style="position:relative;">
+      const bar = document.createElement('div');
+      bar.className = 'invoice-bar';
+      bar.innerHTML = `
+        <div class="invoice-bar-data-cell status">
+          <span class="status-pill ${inv.status === 'Paid' ? 'paid' : 'not-paid'}">${
+        inv.status === 'Paid' ? 'Paid' : 'Not Paid'
+      }</span>
+        </div>
+        <div class="invoice-bar-data-cell invoice-id">${inv.id}</div>
+        <div class="invoice-bar-data-cell customer">${inv.customerName}</div>
+        <div class="invoice-bar-data-cell amount">₹${parseFloat(inv.grandTotal || 0).toFixed(2)}</div>
+        <div class="invoice-bar-data-cell ops">
           <button class="select-btn" onclick="invoiceManager.toggleDropdown(${idx}, event)">Select ▼</button>
           <div class="select-dropdown" id="dropdown-${idx}">
             <button onclick="invoiceManager.editInvoice('${inv.id}')">Edit</button>
             <button onclick="invoiceManager.deleteInvoice('${inv.id}')">Delete</button>
           </div>
-        </td>
+        </div>
       `;
-      body.appendChild(row);
+      container.appendChild(bar);
     });
     noInvoices.style.display = filtered.length ? 'none' : 'block';
   }
@@ -76,9 +78,8 @@ class InvoiceManager {
     this.renderInvoices(document.getElementById('searchInput').value || '');
   }
 
-  // -- CREATE/EDIT INVOICE PAGE --
+  // REST OF CODE FOR CREATE/EDIT PAGE (unchanged!)
   setupInvoiceForm() {
-    // Initialize status dropdown functionality FIRST
     this.initializeStatusDropdown();
 
     const itemsContainer = document.getElementById('itemsContainer');
@@ -96,7 +97,6 @@ class InvoiceManager {
       this.addItemRow();
       document.getElementById('invoiceId').value = this.generateInvoiceId();
       document.getElementById('invoiceDate').value = new Date().toISOString().slice(0, 10);
-      // Set default status
       const statusSelect = document.getElementById('invoiceStatus');
       if (statusSelect) {
         statusSelect.value = 'Not Paid';
@@ -107,7 +107,11 @@ class InvoiceManager {
     document.getElementById('addItemBtn').onclick = () => this.addItemRow();
     itemsContainer.addEventListener('input', (e) => {
       const classes = e.target.classList;
-      if (classes.contains('item-quantity') || classes.contains('item-price') || classes.contains('item-tax')) {
+      if (
+        classes.contains('item-quantity') ||
+        classes.contains('item-price') ||
+        classes.contains('item-tax')
+      ) {
         this.updateRowTotal(e.target.closest('.item-row'));
         this.updateTotals();
       }
@@ -123,40 +127,26 @@ class InvoiceManager {
     this.updateTotals();
   }
 
-  // NEW: Initialize status dropdown with proper event handling
   initializeStatusDropdown() {
     const statusSelect = document.getElementById('invoiceStatus');
     if (statusSelect) {
-      // Remove any existing event listeners
       statusSelect.onchange = null;
-
-      // Add the change event listener
       statusSelect.addEventListener('change', () => {
-        console.log('Status changed to:', statusSelect.value); // Debug log
         this.updateStatusStyle();
       });
-
-      // Initial style update
       this.updateStatusStyle();
     }
   }
 
-  // UPDATED: Move updateStatusStyle to be a class method
   updateStatusStyle() {
     const statusSelect = document.getElementById('invoiceStatus');
     if (!statusSelect) return;
-
-    // Remove existing classes
     statusSelect.classList.remove('status-paid', 'status-notpaid');
-
-    // Add appropriate class based on value
     if (statusSelect.value === 'Paid') {
       statusSelect.classList.add('status-paid');
     } else {
       statusSelect.classList.add('status-notpaid');
     }
-
-    console.log('Status style updated:', statusSelect.value, statusSelect.classList.toString()); // Debug log
   }
 
   fillInvoiceForm(inv) {
@@ -169,11 +159,9 @@ class InvoiceManager {
     document.getElementById('customerEmail').value = inv.customerEmail || '';
     document.getElementById('customerAddress').value = inv.customerAddress || '';
 
-    // Set status AFTER other fields
     const statusSelect = document.getElementById('invoiceStatus');
     if (statusSelect) {
       statusSelect.value = inv.status || 'Not Paid';
-      // Use setTimeout to ensure the value is set before updating style
       setTimeout(() => {
         this.updateStatusStyle();
       }, 100);
@@ -189,18 +177,17 @@ class InvoiceManager {
     const row = document.createElement('div');
     row.className = 'item-row';
     row.innerHTML = `
-    <input type="text" class="item-description" placeholder="Item Description" required value="${data.description || ''}" />
-    <input type="number" class="item-quantity" min="1" placeholder="Quantity" value="${data.quantity || ''}" required />
-    <input type="number" class="item-price" step="0.01" min="0" placeholder="Price" value="${data.price || ''}" required />
-    <input type="number" class="item-tax" step="0.01" min="0" placeholder="Tax" value="${data.taxRate || ''}" />
-    <span class="item-total">₹${data.total ? data.total.toFixed(2) : '0.00'}</span>
-    <button type="button" class="remove-item">&times;</button>
-  `;
+      <input type="text" class="item-description" placeholder="Item Description" required value="${data.description || ''}" />
+      <input type="number" class="item-quantity" min="1" placeholder="Quantity" value="${data.quantity || ''}" required />
+      <input type="number" class="item-price" step="0.01" min="0" placeholder="Price" value="${data.price || ''}" required />
+      <input type="number" class="item-tax" step="0.01" min="0" placeholder="Tax" value="${data.taxRate || ''}" />
+      <span class="item-total">₹${data.total ? data.total.toFixed(2) : '0.00'}</span>
+      <button type="button" class="remove-item">&times;</button>
+    `;
     document.getElementById('itemsContainer').appendChild(row);
     this.updateRowTotal(row);
     this.updateTotals();
   }
-
 
   updateRowTotal(row) {
     const quantity = parseFloat(row.querySelector('.item-quantity').value) || 0;
@@ -319,6 +306,6 @@ class InvoiceManager {
   }
 }
 
-// Initialize the app
 window.invoiceManager = new InvoiceManager();
+
 

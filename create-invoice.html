@@ -5,13 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Create/Edit Invoice</title>
   <link rel="stylesheet" href="styles.css" />
-
-  <!-- jsPDF -->
+  <!-- Include jsPDF if you use PDF feature -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
   <div class="container">
-    <h1 class="mb-20">Create/Edit Invoice</h1>
+    <h1 class="invoice-title">Create/Edit Invoice</h1>
     <form id="invoiceForm" autocomplete="off">
       <div class="form-row">
         <label>
@@ -23,7 +22,6 @@
           <input type="date" id="invoiceDate" required />
         </label>
       </div>
-
       <div class="form-row">
         <label class="full-width">
           Status
@@ -33,6 +31,7 @@
           </select>
         </label>
       </div>
+      <hr class="section-separator" />
 
       <div class="form-row">
         <label>
@@ -44,13 +43,13 @@
           <input type="email" id="businessEmail" required />
         </label>
       </div>
-
       <div>
         <label>
           Business Address
           <textarea id="businessAddress" required></textarea>
         </label>
       </div>
+      <hr class="section-separator" />
 
       <div class="form-row">
         <label>
@@ -62,20 +61,19 @@
           <input type="email" id="customerEmail" required />
         </label>
       </div>
-
       <div>
         <label>
           Customer Address
           <textarea id="customerAddress" required></textarea>
         </label>
       </div>
+      <hr class="section-separator" />
 
       <div>
         <h3>Items</h3>
         <div id="itemsContainer"></div>
         <button type="button" id="addItemBtn" class="button-grey mt-10">Add Item</button>
       </div>
-
       <div class="totals">
         <div class="total-row">
           <span>Subtotal:</span> <span id="subtotal">₹0.00</span>
@@ -87,7 +85,6 @@
           <span>Total:</span> <span id="grandTotal">₹0.00</span>
         </div>
       </div>
-
       <div class="form-actions">
         <button type="button" id="saveInvoiceBtn" class="button-green">Save Invoice</button>
         <button type="button" id="generatePdfBtn" class="button-green">Generate PDF</button>
@@ -95,16 +92,13 @@
       </div>
     </form>
   </div>
-
   <script src="invoice-template.js"></script>
   <script src="script.js"></script>
-
   <script>
     document.getElementById("cancelBtn").onclick = () => {
       window.location.href = "index.html";
     };
-
-    // Status select styling update
+    // For status select UI
     const statusSelect = document.getElementById('invoiceStatus');
     function updateStatusStyle() {
       statusSelect.classList.remove('status-paid', 'status-notpaid');
@@ -112,7 +106,7 @@
       else statusSelect.classList.add('status-notpaid');
     }
     statusSelect.onchange = updateStatusStyle;
+    updateStatusStyle();
   </script>
 </body>
 </html>
-
