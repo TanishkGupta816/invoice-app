@@ -373,7 +373,7 @@ textarea { resize: vertical; min-height: 70px; font-family: inherit; }
 
 .section-separator {
   border: none;
-  border-top: 2px solid #111;
+  border-top: 2px solid #bbb;
   margin: 28px 0 22px 0;
   width: 100%;
 }

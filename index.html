@@ -3,30 +3,130 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Invoice Manager</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Welcome | Invoify</title>
+  <style>
+    :root {
+      --main-green: #18f6be;
+      --main-dark: #20232a;
+      --main-grey: #656d75;
+      --radius: 22px;
+      --shadow: 0 5px 35px rgba(40, 130, 130, 0.11);
+    }
+
+    body {
+      background: #f7f7fb;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      color: #20232a;
+    }
+
+    .welcome-container {
+      background: #fff;
+      margin: 48px auto;
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      max-width: 950px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 50px 44px;
+      min-height: 350px;
+    }
+
+    .welcome-left {
+      flex: 1.5;
+      min-width: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 26px;
+    }
+
+    .big-title {
+      font-size: 2.55em;
+      font-weight: 800;
+      color: var(--main-dark);
+      margin-bottom: 6px;
+      letter-spacing: -1.2px;
+    }
+
+    .desc-text {
+      font-size: 1.18em;
+      color: #374151;
+      max-width: 400px;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .start-btn {
+      background: var(--main-green);
+      color: #20232a;
+      font-size: 1.17em;
+      font-weight: bold;
+      border: none;
+      border-radius: var(--radius);
+      padding: 13px 34px;
+      cursor: pointer;
+      transition: background 0.18s;
+      box-shadow: 0 2px 10px rgba(24, 246, 190, 0.09);
+    }
+    .start-btn:hover { background: #13c99a; }
+
+    .welcome-graphic {
+      flex: 1.2;
+      min-width: 190px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .welcome-graphic svg {
+      width: 400px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .welcome-container { flex-direction: column-reverse; padding: 30px 12px; gap: 12px; }
+      .welcome-graphic { justify-content: flex-start; margin-bottom: 24px;}
+      .big-title { font-size: 2em; }
+      .desc-text { font-size: 1.03em; }
+    }
+
+    @media (max-width: 540px) {
+      .welcome-container { padding: 12px 3vw; gap: 7px; min-height: 0;}
+      .big-title { font-size: 1.32em; }
+      .desc-text { font-size: .98em;}
+      .welcome-graphic svg { width: 135px; }
+    }
+  </style>
 </head>
 <body>
-  <div class="container">
-    <h1 class="invoice-title">Invoice Manager</h1>
-    <div class="top-bar">
-      <input type="text" id="searchInput" placeholder="Search invoices..." class="search-input" />
-      <button id="createInvoiceBtn" class="button-green">+ Create Invoice</button>
-    </div>
-    <div class="invoices-list-section">
-      <!-- Fixed header bar -->
-      <div class="invoice-header-bar">
-        <div class="header-cell status">Status</div>
-        <div class="header-cell invoice-id">Invoice Number</div>
-        <div class="header-cell customer">Customer</div>
-        <div class="header-cell amount">Amount</div>
-        <div class="header-cell ops">Operations</div>
+  <div class="welcome-container">
+    <div class="welcome-left">
+      <div class="big-title">Simple Invoice Manager</div>
+      <div class="desc-text">
+        Invoify is an automatic invoice generator platform designed to create and manage invoices efficiently for businesses and individuals.
       </div>
-      <!-- Invoice bars/cards go here -->
-      <div class="invoices-bar-list" id="invoicesBarList"></div>
-      <div id="noInvoices" class="no-invoices" style="display:none;">No invoices found.</div>
+      <button class="start-btn" onclick="window.location.href='invoices.html'">
+        Start
+      </button>
+    </div>
+    <div class="welcome-graphic">
+      <!-- SVG abstract art, you can customize or replace this -->
+       <svg viewBox="0 0 220 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="46" y="44" width="133" height="80" rx="18" fill="#18f6be" opacity="0.65"/>
+        <rect x="28" y="24" width="76" height="43" rx="12" fill="#b2f6e2" />
+        <rect x="120" y="12" width="57" height="28" rx="8" fill="#e1fcf2"  />
+        <rect x="66" y="110" width="83" height="20" rx="8" fill="#13c99a" opacity="0.78"/>
+        <ellipse cx="195" cy="150" rx="18" ry="12" fill="#18f6be" fill-opacity="0.54"/>
+        <ellipse cx="34" cy="157" rx="13" ry="8" fill="#b2f6e2" fill-opacity="0.34"/>
+      </svg>
     </div>
   </div>
-  <script src="script.js"></script>
 </body>
 </html>

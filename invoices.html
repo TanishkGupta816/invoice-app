@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Invoice Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1 class="invoice-title">Invoice Manager</h1>
+    <div class="top-bar">
+      <input type="text" id="searchInput" placeholder="Search invoices..." class="search-input" />
+      <button id="createInvoiceBtn" class="button-green">+ Create Invoice</button>
+    </div>
+    <div class="invoices-list-section">
+      <!-- Fixed header bar -->
+      <div class="invoice-header-bar">
+        <div class="header-cell status">Status</div>
+        <div class="header-cell invoice-id">Invoice Number</div>
+        <div class="header-cell customer">Customer</div>
+        <div class="header-cell amount">Amount</div>
+        <div class="header-cell ops">Operations</div>
+      </div>
+      <!-- Invoice bars/cards go here -->
+      <div class="invoices-bar-list" id="invoicesBarList"></div>
+      <div id="noInvoices" class="no-invoices" style="display:none;">No invoices found.</div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
